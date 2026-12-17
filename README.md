@@ -329,7 +329,3 @@ Codex was used throughout development to assist with dataset inspection, API imp
 The implementation was refined through multiple iterations, with particular attention to data integrity, visual hierarchy, accessibility, and the usefulness of operational insights.
 
 ---
-
-**Pulse — Service Analytics Dashboard**
-
-Built for the ID8NXT Full-Stack Engineering Take-Home Assignment.
