@@ -15,9 +15,11 @@ Open http://127.0.0.1:3000. Set PORT to change the port. Run **npm test** for th
 ## Reading the page
 
 - Select a service or click its row name to filter all metrics. Choose an inclusive date range or a preset ending on October 30, the last day in the file. The search box only narrows the table.
-- Select a card to chart daily requests, error rate or USD spend. Hover or focus the chart and use the arrow keys for daily values. Asterisks and orange points indicate partial totals.
-- Error rate divides total errors by total requests. Rate Δ compares the latest seven days to the previous seven in percentage points. Short ranges use two equal windows of up to seven days, dropping the earliest day for odd lengths. Missing days suppress the comparison. The largest increase of at least 0.25 percentage points triggers the callout. This is a triage heuristic.
+- Select a card to chart daily requests, error rate or USD spend. Hover or focus the chart and use the arrow keys for daily values. Amber dots mark partial values. Open Partial data for the source notes or use the info icon beside Service breakdown for metric definitions.
+- Error rate divides total errors by total requests. The change column compares the latest seven days to the previous seven in percentage points. Short ranges use two equal windows of up to seven days, dropping the earliest day for odd lengths. Missing days suppress the comparison. The largest increase of at least 0.25 percentage points triggers the callout. This is a triage heuristic.
 - P95 is the reading on the final selected day. Averaging daily percentiles would give a misleading period statistic.
+
+The dashboard follows your system theme until you choose light or dark mode. The choice is saved in your browser. [DM Sans](https://fonts.google.com/specimen/DM+Sans) is served locally under the [SIL Open Font License](public/OFL.txt).
 
 ## Data decisions
 

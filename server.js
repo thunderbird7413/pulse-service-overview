@@ -2,7 +2,7 @@ import { createServer } from 'node:http'
 import { readFile } from 'node:fs/promises'
 import { data } from './data.js'
 
-const types = { '/index.html':'text/html', '/style.css':'text/css', '/app.js':'text/javascript', '/metrics.js':'text/javascript' }
+const types = { '/dm-sans.woff2':'font/woff2', '/OFL.txt':'text/plain', '/index.html':'text/html', '/style.css':'text/css', '/app.js':'text/javascript', '/metrics.js':'text/javascript' }
 const port = Number(process.env.PORT || 3000)
 createServer(async (req, res) => {
   const url = new URL(req.url, 'http://localhost')
@@ -16,7 +16,7 @@ createServer(async (req, res) => {
   if (!Object.hasOwn(types,path)) return res.writeHead(404).end()
   try {
     const content = await readFile('public' + path)
-    res.writeHead(200, {'Content-Type': types[path] + '; charset=utf-8'})
+    res.writeHead(200, {'Content-Type': types[path] + (types[path].startsWith('text/') ? '; charset=utf-8' : '')})
     res.end(content)
   } catch {
     res.writeHead(500).end('Unable to load page')
