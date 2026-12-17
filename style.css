@@ -32,7 +32,16 @@ header{background:var(--panel);border-bottom:1px solid var(--border)}
 .bar{height:68px}
 .bar strong{font-size:24px;letter-spacing:-1.3px;font-weight:800}
 .bar strong svg{filter:drop-shadow(0 3px 4px #3469f62e)}
-.sub{margin-left:10px;padding-left:20px;border-left:1px solid var(--border);color:var(--muted);font-weight:500;font-size:13px}
+.sub{
+  margin-left:10px;padding-left:20px;border-left:1px solid var(--border);
+  font-size:16px;font-weight:720;letter-spacing:-.45px;color:var(--blue)
+}
+@supports (background-clip:text){
+  @media (forced-colors:none){
+    .sub{background:linear-gradient(105deg,#254fde 15%,#00727b);background-clip:text;color:transparent}
+    :root[data-theme=dark] .sub{background-image:linear-gradient(105deg,#93afff 15%,#59e4da)}
+  }
+}
 #quality{margin-left:auto;font-size:13px;color:var(--text);padding:7px 9px;border-radius:9px;gap:8px}
 #quality b{background:var(--raised);border:1px solid var(--border);border-radius:6px;padding:0 6px}
 #quality:hover,#guide:hover,.presets button:hover{background:var(--hover);color:var(--blue)}
