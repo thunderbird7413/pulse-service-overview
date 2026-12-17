@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulse · Service overview</title>
+<link rel="stylesheet" href="./style.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+ <strong><svg width="33" height="33" viewBox="0 0 34 34" aria-hidden="true"><rect width="34" height="34" rx="10" fill="#6349ed"/><path d="M5 18h6l4-10 5 18 3-10h6" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/></svg>Pulse</strong>
+ <span class="sub">Operations dashboard</span>
+ <button id="quality"><i data-icon="database"></i>Data notes <b id="count"></b></button>
+</div></header>
+<main class="wrap">
+ <div class="intro"><div><h1>Service overview</h1><div id="subtitle">Loading usage data…</div></div>
+ <div class="filters">
+ <label class="control"><i data-icon="layers"></i><select id="service" aria-label="Filter by service"><option value="">All services</option></select><i data-icon="down"></i></label>
+ <button class="control" id="period"><i data-icon="calendar"></i><span id="range">Date range</span><i data-icon="down"></i></button>
+ </div></div>
+ <div id="dashboard" hidden>
+ <section id="cards" aria-label="Usage totals"></section>
+ <div class="middle">
+ <section class="panel trend"><div class="heading"><h2>Daily trend</h2>
+ <div id="tabs"><button data-key="requests">Requests</button><button data-key="rate">Error rate</button><button data-key="cost">Cost</button></div></div>
+ <div id="chart"></div></section>
+ <aside id="alert" class="panel"></aside>
+ </div>
+ <section class="panel breakdown">
+ <div class="heading"><h2>Service breakdown</h2><label class="control search"><i data-icon="search"></i><input id="query" type="search" placeholder="Search services" aria-label="Search service table"></label></div>
+ <div class="scroll"><table><thead id="columns"></thead><tbody id="body"></tbody></table></div>
+ <footer id="foot"></footer>
+ </section>
+ </div>
+</main>
+<dialog id="notes"><form method="dialog"><button class="close" aria-label="Close">×</button><h2>Data notes</h2><p>Full dataset · October 2026</p><ul id="issues"></ul><p>Totals include available readings only. Asterisks mark incomplete coverage. Charts show gaps for missing values.</p></form></dialog>
+<dialog id="picker"><form id="dates"><button type="button" class="close" aria-label="Close">×</button><h2>Date range</h2>
+<div class="presets"><button type="button" data-days="7">Last 7 days</button><button type="button" data-days="14">Last 14 days</button><button type="button" data-days="30">All 30 days</button></div>
+<label>From<input type="date" id="start" required></label><label>Through<input type="date" id="end" required></label>
+<button class="primary">Apply range</button></form></dialog>
+</body></html>
